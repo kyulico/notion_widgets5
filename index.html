@@ -2,115 +2,127 @@
 <html>
 <head>
 <style>
-  body {
-    margin: 0;
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: transparent;
-    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-  }
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent; /* transparent background */
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+}
 
-  .card {
-    width: 320px;
-    padding: 16px;
-    border-radius: 22px;
-    background: linear-gradient(
-      180deg,
-      rgba(240,240,240,0.85) 0%,
-      rgba(210,210,210,0.85) 100%
-    );
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-  }
+/* Grey notification card */
+.card {
+  width: 380px;
+  padding: 20px;
+  border-radius: 28px;
+  background: linear-gradient(180deg,#d9d9d9 0%,#cfcfcf 100%);
+  box-shadow:
+    0 18px 35px rgba(0,0,0,0.18),
+    inset 0 1px 0 rgba(255,255,255,0.6);
+}
 
-  .top {
-    display: flex;
-    align-items: center;
-    margin-bottom: 12px;
-  }
+/* Top row */
+.top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
 
-  .profile-pic {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-right: 10px;
-  }
+.pfp-wrapper {
+  padding: 3px;
+  background: white;
+  border-radius: 12px;
+  margin-right: 12px;
+}
 
-  .username {
-    font-weight: 600;
-    font-size: 14px;
-    color: #111;
-  }
+.pfp {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  object-fit: cover;
+  display: block;
+}
 
-  .button {
-    background: rgba(255,255,255,0.7);
-    border-radius: 30px;
-    padding: 10px 15px;
-    cursor: pointer;
-    text-align: center;
-    transition: opacity 0.3s ease, transform 0.15s ease;
-    opacity: 1;
-    font-size: 14px;
-  }
+.username {
+  font-weight: 600;
+  font-size: 16px;
+  color: #111;
+}
 
-  .button:active {
-    transform: scale(0.95); /* slight press down */
-  }
+.time {
+  font-size: 14px;
+  color: #444;
+  margin-left: 6px;
+}
 
-  .button.jump {
-    animation: jump 0.25s ease;
-  }
+/* Wider message bubble */
+.message {
+  width: 100%;
+  background: linear-gradient(180deg,#f4f4f4 0%,#e9e9e9 100%);
+  padding: 16px 20px;
+  border-radius: 32px;
+  font-size: 16px;
+  color: #111;
+  cursor: pointer;
+  box-sizing: border-box;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.9),
+    0 3px 6px rgba(0,0,0,0.08);
+}
 
-  @keyframes jump {
-    0% { transform: scale(1); }
-    40% { transform: scale(1.08); }
-    100% { transform: scale(1); }
-  }
+/* Subtle bounce */
+.message.bounce {
+  animation: bubbleBounce 0.32s cubic-bezier(.34,1.6,.64,1);
+}
 
-  .button.fade-out {
-    opacity: 0;
-  }
+@keyframes bubbleBounce {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.04); }
+  70%  { transform: scale(0.98); }
+  100% { transform: scale(1); }
+}
+
 </style>
 </head>
 <body>
 
 <div class="card">
   <div class="top">
-    <img src="https://i.imgur.com/4ZQZ4ZL.jpg" class="profile-pic">
-    <div class="username">hoonie ૮ ˶ᵔ ᵕ ᵔ˶ ა</div>
+    <div class="pfp-wrapper">
+      <img src="https://i.pinimg.com/736x/93/41/3c/93413cabfa4eb423ca21b2e6d8ec2686.jpg" class="pfp">
+    </div>
+    <div>
+      <span class="username">hoonie ૮ ˶ᵔ ᵕ ᵔ˶ ა</span>
+      <span class="time">9m</span>
+    </div>
   </div>
 
-  <div class="button" onclick="changeMessage()" id="messageBox">
-    Do you want lasagna
+  <div class="message" id="messageBox" onclick="changeMessage()">
+    Do you want lasanga
   </div>
 </div>
 
 <script>
-  const messages = [
-    "Do you want lasagna",
-    "Okay fine… what about pizza?",
-    "You’re so picky 😔",
-    "I’m ordering anyway."
-  ];
+const messages = [
+  "who is Flo and why is he texting you about your period .",
+  "do you want lasagna",
+  "You’re so picky 😔",
+  "I’m ordering anyway."
+];
 
-  let index = 0;
-  const box = document.getElementById("messageBox");
+let index = 0;
+const box = document.getElementById("messageBox");
 
-  function changeMessage() {
-    box.classList.add("jump");
-    box.classList.add("fade-out");
+function changeMessage() {
+  box.classList.remove("bounce");
+  void box.offsetWidth;
+  box.classList.add("bounce");
 
-    setTimeout(() => {
-      index = (index + 1) % messages.length;
-      box.innerText = messages[index];
-      box.classList.remove("fade-out");
-      box.classList.remove("jump");
-    }, 250);
-  }
+  index = (index + 1) % messages.length;
+  box.innerText = messages[index];
+}
 </script>
 
 </body>
