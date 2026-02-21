@@ -8,7 +8,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background: transparent; /* fully transparent */
+    background: transparent;
     font-family: -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
@@ -16,18 +16,13 @@
     width: 320px;
     padding: 16px;
     border-radius: 22px;
-
-    /* Soft grey gradient */
     background: linear-gradient(
       180deg,
       rgba(240,240,240,0.85) 0%,
       rgba(210,210,210,0.85) 100%
     );
-
-    /* iOS glass effect */
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-
     box-shadow: 0 8px 25px rgba(0,0,0,0.15);
   }
 
@@ -57,9 +52,23 @@
     padding: 10px 15px;
     cursor: pointer;
     text-align: center;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.3s ease, transform 0.15s ease;
     opacity: 1;
     font-size: 14px;
+  }
+
+  .button:active {
+    transform: scale(0.95); /* slight press down */
+  }
+
+  .button.jump {
+    animation: jump 0.25s ease;
+  }
+
+  @keyframes jump {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.08); }
+    100% { transform: scale(1); }
   }
 
   .button.fade-out {
@@ -92,13 +101,15 @@
   const box = document.getElementById("messageBox");
 
   function changeMessage() {
+    box.classList.add("jump");
     box.classList.add("fade-out");
 
     setTimeout(() => {
       index = (index + 1) % messages.length;
       box.innerText = messages[index];
       box.classList.remove("fade-out");
-    }, 300);
+      box.classList.remove("jump");
+    }, 250);
   }
 </script>
 
