@@ -3,20 +3,32 @@
 <head>
 <style>
   body {
-    background: #f3f3f3;
+    margin: 0;
+    height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-    font-family: Arial, sans-serif;
+    background: transparent; /* fully transparent */
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
   .card {
-    background: #d9d9d9;
-    padding: 15px;
-    border-radius: 20px;
     width: 320px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    padding: 16px;
+    border-radius: 22px;
+
+    /* Soft grey gradient */
+    background: linear-gradient(
+      180deg,
+      rgba(240,240,240,0.85) 0%,
+      rgba(210,210,210,0.85) 100%
+    );
+
+    /* iOS glass effect */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
   }
 
   .top {
@@ -26,26 +38,28 @@
   }
 
   .profile-pic {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     object-fit: cover;
     margin-right: 10px;
   }
 
   .username {
-    font-weight: bold;
+    font-weight: 600;
     font-size: 14px;
+    color: #111;
   }
 
   .button {
-    background: #eeeeee;
+    background: rgba(255,255,255,0.7);
     border-radius: 30px;
     padding: 10px 15px;
     cursor: pointer;
     text-align: center;
     transition: opacity 0.3s ease;
     opacity: 1;
+    font-size: 14px;
   }
 
   .button.fade-out {
@@ -57,7 +71,7 @@
 
 <div class="card">
   <div class="top">
-    <img src="https://i.pinimg.com/736x/cd/6f/25/cd6f253528ee8ed9753d4c2ae3725769.jpg" class="profile-pic">
+    <img src="https://i.imgur.com/4ZQZ4ZL.jpg" class="profile-pic">
     <div class="username">hoonie ૮ ˶ᵔ ᵕ ᵔ˶ ა</div>
   </div>
 
